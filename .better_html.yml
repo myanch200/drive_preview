@@ -1,0 +1,10 @@
+# Better HTML configuration for ERB Lint
+# https://github.com/Shopify/better-html
+
+allow_single_quoted_attributes: false
+allow_unquoted_attributes: false
+
+javascript_safe_methods:
+  - to_json
+  - raw
+  - html_safe

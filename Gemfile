@@ -50,11 +50,27 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Additional RuboCop extensions
+  gem "rubocop-performance", require: false
+  gem "rubocop-minitest", require: false
+
+  # Dependency vulnerability scanning [https://github.com/rubysec/bundler-audit]
+  gem "bundler-audit", require: false
+
+  # ERB template linting [https://github.com/Shopify/erb_lint]
+  gem "erb_lint", require: false
+
+  # Test coverage reporting [https://github.com/simplecov-ruby/simplecov]
+  gem "simplecov", require: false
 end
 
 group :development do
-  # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "claude-on-rails"
+
+  # Git hooks manager [https://github.com/evilmartians/lefthook]
+  gem "lefthook", require: false
 end
 
 group :test do

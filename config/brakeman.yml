@@ -1,0 +1,31 @@
+# Brakeman configuration
+# See https://brakemanscanner.org/docs/options/
+
+---
+# Output format (can be overridden via command line)
+:output_formats:
+  - to_s
+
+# Minimum confidence level (1 = High, 2 = Medium, 3 = Weak)
+:min_confidence: 2
+
+# Check for safe to ignore warnings
+:safe_methods:
+  - :sanitize
+  - :html_escape
+  - :h
+
+# Directories to skip
+:skip_files:
+  - lib/tasks/
+
+# Enable/disable specific checks (uncomment to disable)
+# :skip_checks:
+#   - CheckSQL
+
+# Interprocedural analysis (slower but more accurate)
+:interprocedural: true
+
+# Ignore false positives (add fingerprints here)
+:ignored_warnings:
+  # Example: - fingerprint: "abc123..."

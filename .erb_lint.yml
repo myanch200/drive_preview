@@ -1,0 +1,47 @@
+# ERB Lint configuration
+# https://github.com/Shopify/erb_lint
+
+glob: "app/views/**/*.html.erb"
+
+linters:
+  # Ensures ERB safety
+  ErbSafety:
+    enabled: true
+    better_html_config: .better_html.yml
+
+  # Removes extra blank lines
+  ExtraNewline:
+    enabled: true
+
+  # Ensures proper indentation
+  FinalNewline:
+    enabled: true
+    present: true
+
+  # Prevents hard-coded strings (use I18n)
+  # HardCodedString:
+  #   enabled: true
+
+  # Prevents inline scripts
+  NoJavascriptTagHelper:
+    enabled: true
+
+  # Ensures partials are properly named
+  PartialsNamePresence:
+    enabled: false
+
+  # Requires closing tags
+  RequireInputAutocomplete:
+    enabled: true
+
+  # Self-closing tags
+  SelfClosingTag:
+    enabled: true
+
+  # Space around ERB tags
+  SpaceAroundErbTag:
+    enabled: true
+
+  # No trailing whitespace
+  TrailingWhitespace:
+    enabled: true

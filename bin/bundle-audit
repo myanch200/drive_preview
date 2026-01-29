@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+require "rubygems"
+require "bundler/setup"
+
+# Update vulnerability database and check
+ARGV.unshift("check", "--update")
+
+load Gem.bin_path("bundler-audit", "bundle-audit")

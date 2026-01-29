@@ -1,0 +1,35 @@
+# Lefthook configuration for DrivePreview
+# https://github.com/evilmartians/lefthook
+
+pre-commit:
+  parallel: true
+  commands:
+    rubocop:
+      glob: "*.rb"
+      run: bin/rubocop --force-exclusion {staged_files}
+      stage_fixed: true
+
+    erb-lint:
+      glob: "*.html.erb"
+      run: bundle exec erb_lint {staged_files}
+
+    brakeman:
+      run: bin/brakeman --no-pager -q
+
+pre-push:
+  parallel: true
+  commands:
+    bundle-audit:
+      run: bin/bundle-audit
+
+    tests:
+      run: bin/rails test
+
+commit-msg:
+  commands:
+    check-message:
+      run: |
+        if ! grep -qE '^.{1,72}$' {1}; then
+          echo "Error: Commit message first line must be 72 characters or less"
+          exit 1
+        fi
